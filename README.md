@@ -1,8 +1,8 @@
 # Sistem Pencatatan Kalibrasi Alat Ukur
 
 **Nama:** Tristan Abdillah Rainaldi  
-**Kelas:** MKB 1A  
-**Jenis pengerjaan:** Individu
+**Kelas:** 1A-S1 Mekatronika dan Kecerdasan Buatan (MKB), Universitas Pendidikan Indonesia (UPI) Kampus Purwakarta  
+**Mata Kuliah:** Algoritma dan Pemrograman
 
 ## 1. Deskripsi Proyek
 
