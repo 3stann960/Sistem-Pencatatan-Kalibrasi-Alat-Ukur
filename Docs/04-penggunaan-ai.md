@@ -1,37 +1,29 @@
-# Penggunaan AI
-## Dokumentasi Bantuan AI pada Proyek Sistem Pencatatan Kalibrasi Alat Ukur
+# Pernyataan Penggunaan AI
 
-### 1. Tujuan Penggunaan AI
-AI digunakan sebagai alat bantu dalam memahami struktur program dan menyusun dokumentasi proyek. AI tidak menggantikan proses pemeriksaan kode, pengujian program, maupun tanggung jawab penulis terhadap isi tugas.
+## Pernyataan
 
-### 2. Alat AI
-- **ChatGPT** — digunakan untuk membantu menganalisis kode C yang diberikan dan menyusun draf dokumentasi Markdown berdasarkan fitur yang benar-benar terdapat pada kode.
+Dalam proses pengerjaan proyek **Sistem Pencatatan Kalibrasi Alat Ukur**, saya mengerjakan tugas dengan mempelajari dan menerapkan materi pemrograman bahasa C yang telah dipelajari. Selama proses tersebut, saya sesekali menggunakan bantuan Artificial Intelligence (AI) sebagai sarana untuk bertanya ketika menemukan materi atau bagian program yang belum saya pahami.
 
-### 3. Bentuk Bantuan
-Bantuan AI dalam penyusunan dokumentasi meliputi:
-1. Mengidentifikasi fitur program dan fungsi-fungsi yang digunakan.
-2. Menjelaskan penggunaan `struct`, array, fungsi, percabangan, dan perulangan.
-3. Mengidentifikasi penerapan Bubble Sort dan Linear Search.
-4. Menyusun kerangka usulan masalah, rancangan sistem, pengujian, laporan, dan catatan proses.
-5. Menyusun skenario pengujian berdasarkan perilaku yang dapat ditelusuri dari kode.
-6. Menunjukkan keterbatasan program, seperti data yang belum tersimpan permanen.
+Penggunaan AI lebih difokuskan untuk membantu memahami konsep pemrograman, bukan untuk menggantikan proses pengerjaan proyek. Beberapa hal yang saya tanyakan antara lain penggunaan `struct` dan array, cara kerja algoritma Bubble Sort untuk mengurutkan data berdasarkan nama alat, serta Linear Search untuk mencari data berdasarkan kode alat.
 
-### 4. Contoh Prompt
-Contoh prompt yang digunakan dalam proses penyusunan dokumentasi:
+Penjelasan yang diperoleh dari AI saya gunakan sebagai bahan belajar dan saya sesuaikan kembali dengan program yang sedang dikerjakan. Saya tetap memeriksa kode dan mencoba memahami alur program agar dapat mengetahui fungsi dari setiap bagian yang digunakan.
 
-> Saya memiliki program bahasa C untuk sistem pencatatan kalibrasi alat ukur. Program menggunakan struct, array, fungsi tambah dan tampil data, Bubble Sort untuk pengurutan nama, serta Linear Search untuk pencarian kode alat. Bantu analisis program dan susun dokumentasi proyek dalam format Markdown sesuai fitur yang ada. Jangan menambahkan fitur yang belum diimplementasikan.
+Dengan adanya bantuan tersebut, saya terbantu dalam memahami beberapa konsep dan menyelesaikan kendala selama proses pengerjaan. Namun, proses mempelajari program, menyesuaikan kebutuhan proyek, dan memastikan hasil akhirnya tetap menjadi tanggung jawab saya.
 
-### 5. Verifikasi Hasil AI
-Hasil bantuan AI perlu diperiksa kembali dengan membandingkannya terhadap kode sumber. Hal-hal yang harus diverifikasi:
-- Nama fungsi dan atribut sesuai dengan kode.
-- Kapasitas array benar, yaitu 50 data.
-- Metode sorting benar-benar Bubble Sort.
-- Metode searching benar-benar Linear Search.
-- Dokumentasi tidak menyatakan bahwa program memiliki penyimpanan permanen atau fitur yang belum tersedia.
-- Hasil pengujian aktual hanya ditulis setelah program dijalankan.
+## Interaksi AI yang Digunakan
 
-### 6. Batasan Penggunaan AI
-AI dapat menghasilkan penjelasan yang kurang tepat atau mengasumsikan proses yang belum dilakukan. Oleh karena itu, keputusan akhir, pemeriksaan kode, pelaksanaan pengujian, dan penyuntingan dokumentasi tetap menjadi tanggung jawab penulis.
+1. **Memahami `struct` dan Array**
 
-### 7. Pernyataan
-AI digunakan sebagai alat bantu untuk analisis dan penyusunan dokumentasi. Isi akhir perlu ditinjau dan disesuaikan oleh penulis agar sesuai dengan implementasi program serta proses pengerjaan yang benar-benar dilakukan.
+   Bertanya mengenai fungsi `struct` dan array of struct dalam bahasa C, serta bagaimana keduanya digunakan untuk menyimpan beberapa informasi alat ukur dalam satu program.
+
+2. **Memahami Algoritma Bubble Sort**
+
+   Meminta penjelasan mengenai proses pengurutan data menggunakan Bubble Sort, khususnya untuk mengurutkan nama alat ukur secara alfabetis dari A sampai Z.
+
+3. **Memahami Algoritma Linear Search**
+
+   Bertanya mengenai cara kerja Linear Search untuk mencari data alat berdasarkan kode yang dimasukkan, termasuk arti nilai hasil pencarian ketika data ditemukan atau tidak ditemukan.
+
+4. **Memahami Kendala dalam Program**
+
+   Menggunakan AI untuk bertanya ketika menemukan bagian kode atau konsep yang belum dipahami. Penjelasan yang diberikan dijadikan referensi untuk memeriksa dan memahami kembali program yang sedang dikerjakan.
