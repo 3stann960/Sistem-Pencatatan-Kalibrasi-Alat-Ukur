@@ -118,7 +118,7 @@ Tautan berikut perlu diisi dengan URL file yang benar setelah dokumen diunggah k
 | Laporan | `docs/laporan.md` |
 | Pengujian | `Docs/03-pengujian.md` |
 | Catatan proses | `docs/catatan-proses.md` |
-| Pernyataan penggunaan AI | `docs/pernyataan-ai.md` |
+| Pernyataan penggunaan AI | `Docs/04-penggunaan-ai.md` |
 
 **Repository proyek:** https://github.com/3stann960/Sistem-Pencatatan-Kalibrasi-Alat-Ukur/tree/main
 
