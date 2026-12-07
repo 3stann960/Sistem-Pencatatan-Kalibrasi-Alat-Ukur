@@ -114,7 +114,7 @@ Tautan berikut perlu diisi dengan URL file yang benar setelah dokumen diunggah k
 | Dokumen | Tautan |
 |---|---|
 | File usulan | `Docs/01-usulan-masalah.md` |
-| File rancangan | `docs/rancangan.md` |
+| File rancangan | `Docs/02-rancangan-sistem.md` |
 | Laporan | `docs/laporan.md` |
 | Pengujian | `docs/pengujian.md` |
 | Catatan proses | `docs/catatan-proses.md` |
