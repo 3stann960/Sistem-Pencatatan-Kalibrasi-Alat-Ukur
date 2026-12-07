@@ -10,7 +10,6 @@ struct Alat {
     char status[30];
 };
 
-// Fungsi menambahkan data
 void tambahData(int jumlah, struct Alat data[]) {
     printf("\n=== TAMBAH DATA ALAT UKUR ===\n");
 
@@ -35,7 +34,6 @@ void tambahData(int jumlah, struct Alat data[]) {
     printf("\nData berhasil ditambahkan!\n");
 }
 
-// Fungsi menampilkan data
 void tampilData(int jumlah, struct Alat data[]) {
     int i;
 
@@ -52,7 +50,6 @@ void tampilData(int jumlah, struct Alat data[]) {
     }
 }
 
-// Fungsi sorting menggunakan Bubble Sort
 void sortingData(int jumlah, struct Alat data[]) {
     int i, j;
     struct Alat sementara;
@@ -70,7 +67,6 @@ void sortingData(int jumlah, struct Alat data[]) {
     printf("\nData berhasil diurutkan berdasarkan nama A-Z!\n");
 }
 
-// Fungsi searching menggunakan Linear Search
 int cariData(int jumlah, struct Alat data[], char kodeCari[]) {
     int i;
 
