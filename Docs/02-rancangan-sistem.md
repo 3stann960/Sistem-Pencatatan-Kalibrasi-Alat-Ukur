@@ -1,121 +1,141 @@
-# Rancangan Sistem
-## Sistem Pencatatan Kalibrasi Alat Ukur
+# Sistem Pencatatan Kalibrasi Alat Ukur
 
-### 1. Gambaran Umum
-Program merupakan aplikasi console berbasis bahasa C. Pengguna berinteraksi melalui menu bernomor. Data disimpan sementara dalam array berkapasitas 50 elemen dengan tipe `struct Alat`.
+**Nama:** Tristan Abdillah Rainaldi  
+**Kelas:** MKB 1A  
+**Jenis pengerjaan:** Individu
 
-### 2. Struktur Data
-Program menggunakan struktur berikut:
+## 1. Deskripsi Proyek
 
-```c
-struct Alat {
-    char nama[50];
-    char kode[20];
-    char merek[30];
-    char tanggal[20];
-    char berikutnya[20];
-    char status[30];
-};
-```
+Sistem Pencatatan Kalibrasi Alat Ukur adalah program berbasis bahasa C untuk mencatat dan mengelola informasi alat ukur beserta data kalibrasinya. Program menyediakan fitur untuk menambahkan data alat, menampilkan seluruh data, mengurutkan data berdasarkan nama alat, dan mencari data berdasarkan kode alat.
 
-Keterangan atribut:
+### Latar belakang dan masalah
 
-| Atribut | Kegunaan |
-|---|---|
-| `nama` | Nama alat ukur |
-| `kode` | Kode identitas alat |
-| `merek` | Merek alat |
-| `tanggal` | Tanggal kalibrasi terakhir |
-| `berikutnya` | Jadwal kalibrasi berikutnya |
-| `status` | Status kalibrasi |
+Pencatatan informasi kalibrasi alat ukur perlu dilakukan agar identitas alat, tanggal kalibrasi, jadwal kalibrasi berikutnya, dan status alat dapat diketahui dengan lebih mudah. Jika pencatatan dilakukan secara manual, data dapat menjadi kurang teratur dan pencarian informasi membutuhkan waktu.
 
-Array utama dideklarasikan sebagai `struct Alat data[50]`. Variabel `jumlah` menyatakan banyaknya data yang telah dimasukkan.
+### Calon pengguna
 
-### 3. Rancangan Menu
+Program ini ditujukan untuk petugas laboratorium, teknisi, atau pengguna yang perlu mencatat dan melihat informasi kalibrasi alat ukur.
 
-| Pilihan | Nama menu | Proses |
+### Solusi
+
+Program menyediakan menu sederhana untuk:
+- Menambahkan data alat ukur.
+- Menampilkan data alat ukur yang telah dimasukkan.
+- Mengurutkan data berdasarkan nama alat secara alfabetis (A–Z).
+- Mencari data alat berdasarkan kode alat.
+
+### Batasan
+
+- Data hanya disimpan selama program berjalan dan belum disimpan ke file atau database. Data akan hilang ketika program ditutup.
+- Kapasitas penyimpanan dibatasi hingga 50 data alat.
+- Pencarian menggunakan kode alat yang harus dimasukkan secara tepat.
+- Program belum menyediakan fitur mengubah atau menghapus data.
+- Status kalibrasi diisi secara manual oleh pengguna.
+- Program belum melakukan validasi format tanggal.
+
+## 2. Fitur dan Pemetaan Konsep
+
+| Fitur/konsep | Penjelasan | Implementasi dalam program |
 |---|---|---|
-| 1 | Tambah Data Alat | Memasukkan enam atribut alat ke elemen array berikutnya |
-| 2 | Tampilkan Data Alat | Menampilkan seluruh data dari indeks 0 sampai `jumlah - 1` |
-| 3 | Sorting Data (Nama A-Z) | Mengurutkan data berdasarkan nama menggunakan Bubble Sort |
-| 4 | Searching Data (Kode Alat) | Mencari kode alat menggunakan Linear Search |
-| 5 | Keluar | Mengakhiri perulangan menu dan program |
+| Menambah data | Memasukkan informasi alat ukur baru. | Fungsi `tambahData()` |
+| Menampilkan data | Menampilkan data alat yang tersimpan di dalam program. | Fungsi `tampilData()` |
+| Sorting | Mengurutkan data berdasarkan nama alat dari A sampai Z menggunakan Bubble Sort. | Fungsi `sortingData()` |
+| Searching | Mencari data berdasarkan kode alat dengan membandingkan kode satu per satu (Linear Search). | Fungsi `cariData()` |
+| Struct | Mengelompokkan beberapa informasi yang dimiliki satu alat ukur. | `struct Alat` |
+| Array of struct | Menyimpan kumpulan data alat ukur dengan kapasitas 50 elemen. | `data[50]` |
 
-### 4. Rancangan Fungsi
+### Struktur data
 
-| Fungsi | Tugas |
+Program menggunakan `struct Alat` dengan anggota berikut:
+
+| Anggota | Keterangan |
 |---|---|
-| `tambahData(int jumlah, struct Alat data[])` | Meminta input atribut alat dan mengisi elemen array pada indeks `jumlah` |
-| `tampilData(int jumlah, struct Alat data[])` | Menampilkan semua data yang sudah dimasukkan |
-| `sortingData(int jumlah, struct Alat data[])` | Mengurutkan array berdasarkan nama secara alfabetis |
-| `cariData(int jumlah, struct Alat data[], char kodeCari[])` | Mengembalikan indeks data jika kode ditemukan, atau `-1` jika tidak ditemukan |
-| `main()` | Mengatur menu, jumlah data, pemanggilan fungsi, dan kondisi keluar |
+| `nama[50]` | Nama alat ukur |
+| `kode[20]` | Kode atau identitas alat |
+| `merek[30]` | Merek alat |
+| `tanggal[20]` | Tanggal kalibrasi |
+| `berikutnya[20]` | Tanggal atau jadwal kalibrasi berikutnya |
+| `status[30]` | Status kalibrasi alat |
 
-### 5. Algoritma Utama (Pseudocode)
+Kumpulan data disimpan dalam array `data[50]`, sehingga program dapat menampung maksimal 50 data alat selama satu kali eksekusi.
 
-```text
-MULAI
-jumlah = 0
-ULANGI
-    Tampilkan menu
-    Baca pilihan
+### Lokasi fungsi dalam kode
 
-    JIKA pilihan = 1
-        JIKA jumlah < 50
-            Panggil tambahData
-            jumlah = jumlah + 1
-        JIKA TIDAK
-            Tampilkan pesan kapasitas penuh
+Seluruh fungsi berikut berada di file `main.c`:
+- `tambahData()` — proses input data alat.
+- `tampilData()` — proses menampilkan data alat.
+- `sortingData()` — proses pengurutan nama alat menggunakan Bubble Sort.
+- `cariData()` — proses pencarian berdasarkan kode menggunakan Linear Search.
 
-    JIKA pilihan = 2
-        Jika jumlah > 0, tampilkan semua data
-        Jika tidak, tampilkan pesan belum ada data
+## 3. Compiler dan Cara Menjalankan
 
-    JIKA pilihan = 3
-        Jika jumlah > 0, urutkan dan tampilkan data
-        Jika tidak, tampilkan pesan belum ada data
+### Lingkungan kompilasi
 
-    JIKA pilihan = 4
-        Jika jumlah > 0
-            Minta kode alat
-            Cari kode menggunakan Linear Search
-            Tampilkan data jika ditemukan
-            Jika tidak, tampilkan pesan tidak ditemukan
-        Jika tidak, tampilkan pesan belum ada data
+Program ditulis dalam bahasa C. Petunjuk kompilasi berikut menggunakan **GCC** sebagai contoh compiler. Sesuaikan perintah dengan compiler dan sistem operasi yang digunakan.
 
-    JIKA pilihan = 5
-        Tampilkan pesan terima kasih
+### Perintah kompilasi
 
-    JIKA pilihan selain 1 sampai 5
-        Tampilkan pesan pilihan tidak tersedia
-SELAMA pilihan bukan 5
-SELESAI
+Jika file sumber bernama `main.c`, jalankan perintah berikut pada terminal di folder proyek:
+
+```bash
+gcc main.c -o kalibrasi
 ```
 
-### 6. Algoritma Bubble Sort
-Fungsi `sortingData` membandingkan nama dua elemen yang bersebelahan menggunakan `strcmp()`. Jika nama pada posisi pertama lebih besar secara leksikografis, kedua elemen `struct Alat` ditukar menggunakan variabel sementara. Proses dilakukan berulang sampai data terurut.
+### Menjalankan program
 
-Kompleksitas waktu Bubble Sort:
-- Kasus rata-rata dan terburuk: O(n²).
-- Ruang tambahan: O(1), di luar variabel sementara.
+**Linux/macOS:**
 
-### 7. Algoritma Linear Search
-Fungsi `cariData` memeriksa kode setiap elemen mulai dari indeks 0. Perbandingan dilakukan menggunakan `strcmp()`. Jika sama, fungsi mengembalikan indeks tersebut. Jika seluruh elemen telah diperiksa dan tidak ada yang cocok, fungsi mengembalikan `-1`.
+```bash
+./kalibrasi
+```
 
-Kompleksitas waktu:
-- Kasus terbaik: O(1), jika data ditemukan pada elemen pertama.
-- Kasus terburuk: O(n), jika data berada di elemen terakhir atau tidak ditemukan.
+**Windows (Command Prompt):**
 
-### 8. Alur Program
-1. Program dimulai dan menetapkan `jumlah = 0`.
-2. Menu utama ditampilkan.
-3. Pengguna memilih salah satu menu.
-4. Program menjalankan proses sesuai pilihan.
-5. Setelah proses selesai, menu ditampilkan kembali.
-6. Program berhenti ketika pengguna memilih menu 5.
+```bash
+kalibrasi.exe
+```
 
-### 9. Catatan Rancangan dan Batasan
-- `scanf` dengan format pembacaan sampai newline digunakan agar input teks dapat mengandung spasi.
-- Pengurutan mengubah urutan data di array utama.
-- Pencarian kode menggunakan perbandingan yang peka terhadap huruf besar dan kecil.
-- Data tidak disimpan secara permanen. Penyimpanan file, validasi tanggal, dan pengelolaan data lanjutan dapat menjadi pengembangan berikutnya.
+### Contoh penggunaan
+
+1. Jalankan program.
+2. Pilih menu untuk menambahkan data alat.
+3. Masukkan nama, kode, merek, tanggal kalibrasi, jadwal kalibrasi berikutnya, dan status alat sesuai permintaan program.
+4. Pilih menu tampil data untuk melihat data yang telah dimasukkan.
+5. Pilih menu sorting untuk mengurutkan data berdasarkan nama alat.
+6. Pilih menu searching, lalu masukkan kode alat yang ingin dicari.
+7. Pilih menu keluar untuk mengakhiri program.
+
+*Catatan: contoh di atas menjelaskan alur penggunaan berdasarkan fitur program. Nomor pilihan menu dan contoh keluaran terminal dapat disesuaikan dengan tampilan aktual saat program dijalankan.*
+
+## 4. Dokumentasi Proyek
+
+Tautan berikut perlu diisi dengan URL file yang benar setelah dokumen diunggah ke repository:
+
+| Dokumen | Tautan |
+|---|---|
+| File usulan | `docs/usulan.md` |
+| File rancangan | `docs/rancangan.md` |
+| Laporan | `docs/laporan.md` |
+| Pengujian | `docs/pengujian.md` |
+| Catatan proses | `docs/catatan-proses.md` |
+| Pernyataan penggunaan AI | `docs/pernyataan-ai.md` |
+
+**Repository proyek:** [Masukkan URL repository di sini]
+
+## 5. Video Presentasi
+
+**Link video presentasi:** [Masukkan URL video presentasi di sini]
+
+## 6. Keterbatasan dan Pengembangan
+
+Keterbatasan program saat ini adalah penyimpanan data belum permanen, kapasitas data terbatas, pencarian harus menggunakan kode yang tepat, serta belum tersedia fitur edit, hapus, dan validasi tanggal. Pengembangan berikutnya dapat mencakup penyimpanan data ke file, fitur edit dan hapus, validasi input tanggal, serta pencarian yang lebih fleksibel.
+
+## 7. Sumber Pustaka dan Kode
+
+- Program dibuat menggunakan bahasa pemrograman C.
+- Referensi pustaka yang digunakan pada kode: `stdio.h` dan `string.h`.
+- Algoritma pengurutan: Bubble Sort.
+- Algoritma pencarian: Linear Search.
+- Kode program utama: `main.c`.
+
+Jika menggunakan referensi, potongan kode, atau sumber lain dari luar, cantumkan identitas sumber dan tautannya di bagian ini.
