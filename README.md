@@ -120,7 +120,7 @@ Tautan berikut perlu diisi dengan URL file yang benar setelah dokumen diunggah k
 | Catatan proses | `docs/catatan-proses.md` |
 | Pernyataan penggunaan AI | `docs/pernyataan-ai.md` |
 
-**Repository proyek:** [Masukkan URL repository di sini]
+**Repository proyek:** https://github.com/3stann960/Sistem-Pencatatan-Kalibrasi-Alat-Ukur/tree/main
 
 ## 5. Video Presentasi
 
