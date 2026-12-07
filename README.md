@@ -74,3 +74,6 @@ kalibrasi yang lebih terstruktur dan memiliki fitur lebih lengkap.
 **Project:** Sistem Pencatatan Kalibrasi Alat Ukur\
 **Kategori:** Tugas Akhir - Algoritma dan Pemrograman\
 **Bahasa Pemrograman:** C
+
+## Link Pembahasan
+https://www.youtube.com/watch?v=I0-NvA538Pc
