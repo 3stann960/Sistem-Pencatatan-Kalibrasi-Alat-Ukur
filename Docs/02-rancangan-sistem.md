@@ -1,121 +1,185 @@
-# Rancangan Sistem
-## Sistem Pencatatan Kalibrasi Alat Ukur
+# Rancangan Sistem Pencatatan Kalibrasi Alat Ukur
 
-### 1. Gambaran Umum
-Program merupakan aplikasi console berbasis bahasa C. Pengguna berinteraksi melalui menu bernomor. Data disimpan sementara dalam array berkapasitas 50 elemen dengan tipe `struct Alat`.
+## 1. Pendahuluan
 
-### 2. Struktur Data
-Program menggunakan struktur berikut:
+Sistem Pencatatan Kalibrasi Alat Ukur merupakan program berbasis bahasa C untuk mencatat dan mengelola informasi alat ukur, seperti nama, kode, merek, tanggal kalibrasi, jadwal kalibrasi berikutnya, dan status kalibrasi.
 
-```c
-struct Alat {
-    char nama[50];
-    char kode[20];
-    char merek[30];
-    char tanggal[20];
-    char berikutnya[20];
-    char status[30];
-};
-```
+## 2. Tujuan Sistem
 
-Keterangan atribut:
+- Memudahkan pencatatan data alat ukur.
+- Menampilkan data alat yang telah dimasukkan.
+- Mengurutkan data berdasarkan nama alat.
+- Mencari data alat berdasarkan kode.
 
-| Atribut | Kegunaan |
+## 3. Gambaran Umum Sistem
+
+Program menyediakan lima menu utama:
+
+1. Tambah Data Alat.
+2. Tampilkan Data Alat.
+3. Sorting Data berdasarkan nama A-Z.
+4. Searching Data berdasarkan kode alat.
+5. Keluar dari program.
+
+Data disimpan sementara dalam array dengan kapasitas maksimal 50 alat selama program berjalan.
+
+## 4. Rancangan Data
+
+Data setiap alat disimpan menggunakan struktur `Alat` yang memiliki enam atribut:
+
+| Atribut | Keterangan |
 |---|---|
 | `nama` | Nama alat ukur |
 | `kode` | Kode identitas alat |
 | `merek` | Merek alat |
-| `tanggal` | Tanggal kalibrasi terakhir |
+| `tanggal` | Tanggal kalibrasi |
 | `berikutnya` | Jadwal kalibrasi berikutnya |
 | `status` | Status kalibrasi |
 
-Array utama dideklarasikan sebagai `struct Alat data[50]`. Variabel `jumlah` menyatakan banyaknya data yang telah dimasukkan.
+## 5. Rancangan Proses
 
-### 3. Rancangan Menu
+- **Tambah data:** pengguna memasukkan informasi alat, kemudian data disimpan ke dalam array.
+- **Tampilkan data:** sistem menampilkan seluruh data yang tersimpan.
+- **Sorting:** sistem mengurutkan data berdasarkan nama alat dari A-Z menggunakan Bubble Sort.
+- **Searching:** sistem mencari alat berdasarkan kode menggunakan Linear Search.
+- **Keluar:** sistem berhenti ketika pengguna memilih menu 5.
 
-| Pilihan | Nama menu | Proses |
-|---|---|---|
-| 1 | Tambah Data Alat | Memasukkan enam atribut alat ke elemen array berikutnya |
-| 2 | Tampilkan Data Alat | Menampilkan seluruh data dari indeks 0 sampai `jumlah - 1` |
-| 3 | Sorting Data (Nama A-Z) | Mengurutkan data berdasarkan nama menggunakan Bubble Sort |
-| 4 | Searching Data (Kode Alat) | Mencari kode alat menggunakan Linear Search |
-| 5 | Keluar | Mengakhiri perulangan menu dan program |
+## 6. Pseudocode
 
-### 4. Rancangan Fungsi
-
-| Fungsi | Tugas |
-|---|---|
-| `tambahData(int jumlah, struct Alat data[])` | Meminta input atribut alat dan mengisi elemen array pada indeks `jumlah` |
-| `tampilData(int jumlah, struct Alat data[])` | Menampilkan semua data yang sudah dimasukkan |
-| `sortingData(int jumlah, struct Alat data[])` | Mengurutkan array berdasarkan nama secara alfabetis |
-| `cariData(int jumlah, struct Alat data[], char kodeCari[])` | Mengembalikan indeks data jika kode ditemukan, atau `-1` jika tidak ditemukan |
-| `main()` | Mengatur menu, jumlah data, pemanggilan fungsi, dan kondisi keluar |
-
-### 5. Algoritma Utama (Pseudocode)
+### 6.1 Struktur Data
 
 ```text
-MULAI
-jumlah = 0
-ULANGI
-    Tampilkan menu
-    Baca pilihan
-
-    JIKA pilihan = 1
-        JIKA jumlah < 50
-            Panggil tambahData
-            jumlah = jumlah + 1
-        JIKA TIDAK
-            Tampilkan pesan kapasitas penuh
-
-    JIKA pilihan = 2
-        Jika jumlah > 0, tampilkan semua data
-        Jika tidak, tampilkan pesan belum ada data
-
-    JIKA pilihan = 3
-        Jika jumlah > 0, urutkan dan tampilkan data
-        Jika tidak, tampilkan pesan belum ada data
-
-    JIKA pilihan = 4
-        Jika jumlah > 0
-            Minta kode alat
-            Cari kode menggunakan Linear Search
-            Tampilkan data jika ditemukan
-            Jika tidak, tampilkan pesan tidak ditemukan
-        Jika tidak, tampilkan pesan belum ada data
-
-    JIKA pilihan = 5
-        Tampilkan pesan terima kasih
-
-    JIKA pilihan selain 1 sampai 5
-        Tampilkan pesan pilihan tidak tersedia
-SELAMA pilihan bukan 5
-SELESAI
+STRUCT Alat
+    nama       : STRING
+    kode       : STRING
+    merek      : STRING
+    tanggal    : STRING
+    berikutnya : STRING
+    status     : STRING
+END STRUCT
 ```
 
-### 6. Algoritma Bubble Sort
-Fungsi `sortingData` membandingkan nama dua elemen yang bersebelahan menggunakan `strcmp()`. Jika nama pada posisi pertama lebih besar secara leksikografis, kedua elemen `struct Alat` ditukar menggunakan variabel sementara. Proses dilakukan berulang sampai data terurut.
+### 6.2 Tambah Data
 
-Kompleksitas waktu Bubble Sort:
-- Kasus rata-rata dan terburuk: O(n²).
-- Ruang tambahan: O(1), di luar variabel sementara.
+```text
+PROCEDURE tambahData(jumlah, data)
+    INPUT data[jumlah].nama
+    INPUT data[jumlah].kode
+    INPUT data[jumlah].merek
+    INPUT data[jumlah].tanggal
+    INPUT data[jumlah].berikutnya
+    INPUT data[jumlah].status
+    TAMPILKAN "Data berhasil ditambahkan!"
+END PROCEDURE
+```
 
-### 7. Algoritma Linear Search
-Fungsi `cariData` memeriksa kode setiap elemen mulai dari indeks 0. Perbandingan dilakukan menggunakan `strcmp()`. Jika sama, fungsi mengembalikan indeks tersebut. Jika seluruh elemen telah diperiksa dan tidak ada yang cocok, fungsi mengembalikan `-1`.
+### 6.3 Tampilkan Data
 
-Kompleksitas waktu:
-- Kasus terbaik: O(1), jika data ditemukan pada elemen pertama.
-- Kasus terburuk: O(n), jika data berada di elemen terakhir atau tidak ditemukan.
+```text
+PROCEDURE tampilData(jumlah, data)
+    UNTUK i = 0 SAMPAI jumlah - 1
+        TAMPILKAN data[i].nama
+        TAMPILKAN data[i].kode
+        TAMPILKAN data[i].merek
+        TAMPILKAN data[i].tanggal
+        TAMPILKAN data[i].berikutnya
+        TAMPILKAN data[i].status
+    SELESAI
+END PROCEDURE
+```
 
-### 8. Alur Program
-1. Program dimulai dan menetapkan `jumlah = 0`.
-2. Menu utama ditampilkan.
-3. Pengguna memilih salah satu menu.
-4. Program menjalankan proses sesuai pilihan.
-5. Setelah proses selesai, menu ditampilkan kembali.
-6. Program berhenti ketika pengguna memilih menu 5.
+### 6.4 Sorting Data (Bubble Sort)
 
-### 9. Catatan Rancangan dan Batasan
-- `scanf` dengan format pembacaan sampai newline digunakan agar input teks dapat mengandung spasi.
-- Pengurutan mengubah urutan data di array utama.
-- Pencarian kode menggunakan perbandingan yang peka terhadap huruf besar dan kecil.
-- Data tidak disimpan secara permanen. Penyimpanan file, validasi tanggal, dan pengelolaan data lanjutan dapat menjadi pengembangan berikutnya.
+```text
+PROCEDURE sortingData(jumlah, data)
+    UNTUK i = 0 SAMPAI jumlah - 2
+        UNTUK j = 0 SAMPAI jumlah - i - 2
+            JIKA data[j].nama > data[j + 1].nama
+                TUKAR data[j] DENGAN data[j + 1]
+            AKHIR JIKA
+        SELESAI
+    SELESAI
+END PROCEDURE
+```
+
+### 6.5 Searching Data (Linear Search)
+
+```text
+FUNCTION cariData(jumlah, data, kodeCari)
+    UNTUK i = 0 SAMPAI jumlah - 1
+        JIKA data[i].kode = kodeCari
+            KEMBALIKAN i
+        AKHIR JIKA
+    SELESAI
+
+    KEMBALIKAN -1
+END FUNCTION
+```
+
+### 6.6 Program Utama
+
+```text
+ALGORITMA Sistem_Pencatatan_Kalibrasi
+    jumlah = 0
+
+    ULANGI
+        TAMPILKAN menu:
+            1. Tambah Data
+            2. Tampilkan Data
+            3. Sorting Data
+            4. Searching Data
+            5. Keluar
+
+        INPUT pilihan
+
+        JIKA pilihan = 1
+            JIKA jumlah < 50
+                PANGGIL tambahData(jumlah, data)
+                jumlah = jumlah + 1
+            JIKA TIDAK
+                TAMPILKAN "Kapasitas data sudah penuh!"
+            AKHIR JIKA
+
+        JIKA TIDAK JIKA pilihan = 2
+            JIKA jumlah > 0
+                PANGGIL tampilData(jumlah, data)
+            JIKA TIDAK
+                TAMPILKAN "Belum ada data alat ukur!"
+            AKHIR JIKA
+
+        JIKA TIDAK JIKA pilihan = 3
+            JIKA jumlah > 0
+                PANGGIL sortingData(jumlah, data)
+                PANGGIL tampilData(jumlah, data)
+            JIKA TIDAK
+                TAMPILKAN "Belum ada data untuk diurutkan!"
+            AKHIR JIKA
+
+        JIKA TIDAK JIKA pilihan = 4
+            JIKA jumlah > 0
+                INPUT kodeCari
+                hasil = PANGGIL cariData(jumlah, data, kodeCari)
+
+                JIKA hasil != -1
+                    TAMPILKAN data[hasil]
+                JIKA TIDAK
+                    TAMPILKAN "Data alat tidak ditemukan!"
+                AKHIR JIKA
+            JIKA TIDAK
+                TAMPILKAN "Belum ada data alat ukur!"
+            AKHIR JIKA
+
+        JIKA TIDAK JIKA pilihan = 5
+            TAMPILKAN "Terima kasih telah menggunakan program!"
+
+        JIKA TIDAK
+            TAMPILKAN "Pilihan tidak tersedia!"
+        AKHIR JIKA
+
+    SAMPAI pilihan = 5
+END ALGORITMA
+```
+
+## 7. Penutup
+
+Rancangan ini menjadi gambaran dasar pengembangan Sistem Pencatatan Kalibrasi Alat Ukur. Program menerapkan struktur data, array, fungsi, percabangan, perulangan, Bubble Sort, dan Linear Search sesuai implementasi dalam bahasa C.
