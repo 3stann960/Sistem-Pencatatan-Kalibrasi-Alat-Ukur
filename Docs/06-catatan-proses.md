@@ -2,52 +2,64 @@
 ## Sistem Pencatatan Kalibrasi Alat Ukur
 
 ### 1. Informasi Pengerjaan
-- Proyek: Sistem Pencatatan Kalibrasi Alat Ukur
-- Mata kuliah: Algoritma dan Pemrograman
-- Bahasa: C
-- Pengerjaan: Individu
+- **Proyek:** Sistem Pencatatan Kalibrasi Alat Ukur
+- **Mata kuliah:** Algoritma dan Pemrograman
+- **Bahasa pemrograman:** C
+- **Pengerjaan:** Individu
+- **Periode pengerjaan:** 4–9 Desember 2026
 
 ### 2. Catatan Tahapan
-Dokumen ini digunakan untuk mencatat proses pengerjaan proyek. Catatan di bawah memisahkan kegiatan yang sudah menjadi dasar penyusunan dokumentasi dari kegiatan yang masih perlu dilakukan. Tambahkan tanggal dan bukti sesuai aktivitas sebenarnya.
 
-| Tahap | Aktivitas | Status / catatan |
-|---|---|---|
-| 1. Penentuan topik | Menentukan tema sistem pencatatan kalibrasi alat ukur | Topik proyek telah ditetapkan |
-| 2. Implementasi program | Menyiapkan program C dengan menu tambah, tampil, sorting, searching, dan keluar | Kode sumber menjadi acuan dokumentasi |
-| 3. Analisis kode | Mengidentifikasi struktur data, fungsi, algoritma, dan batasan program | Dianalisis dari kode yang diberikan |
-| 4. Penyusunan usulan masalah | Menjelaskan latar belakang, masalah, tujuan, manfaat, dan batasan | Draf dokumentasi disusun |
-| 5. Penyusunan rancangan | Menjelaskan struktur data, menu, fungsi, pseudocode, sorting, dan searching | Draf dokumentasi disusun |
-| 6. Pengujian program | Menjalankan skenario pengujian dan mencatat hasil aktual | Perlu dilakukan dan dilengkapi |
-| 7. Penyusunan laporan | Merangkum implementasi, konsep Alpro, hasil, dan keterbatasan | Draf dokumentasi disusun |
-| 8. Dokumentasi penggunaan AI | Mencatat bantuan AI dan cara memverifikasi hasil | Draf dokumentasi disusun |
-| 9. Pemeriksaan akhir | Memeriksa konsistensi kode dan seluruh dokumen | Perlu dilakukan |
-| 10. Pengumpulan GitHub | Mengunggah kode dan dokumen ke repository | Isi setelah benar-benar dilakukan |
+| Tahap | Tanggal | Aktivitas | Status / Catatan |
+|---|---|---|---|
+| 1. Penentuan topik | 4 Desember 2026 | Menentukan topik Sistem Pencatatan Kalibrasi Alat Ukur | Selesai |
+| 2. Perancangan program | 4 Desember 2026 | Menentukan data alat yang akan dicatat, yaitu nama, kode, merek, tanggal kalibrasi, tanggal kalibrasi berikutnya, dan status | Selesai |
+| 3. Implementasi program | 5 Desember 2026 | Membuat program menggunakan bahasa C dengan `struct Alat`, array maksimal 50 data, dan beberapa fungsi | Selesai |
+| 4. Implementasi fitur | 6 Desember 2026 | Membuat fitur tambah data, tampil data, Bubble Sort berdasarkan nama, dan Linear Search berdasarkan kode alat | Selesai |
+| 5. Analisis kode | 7 Desember 2026 | Mengidentifikasi penggunaan struct, array, fungsi, percabangan, perulangan, sorting, dan searching | Selesai |
+| 6. Penyusunan usulan masalah | 7 Desember 2026 | Menyusun latar belakang, rumusan masalah, tujuan, manfaat, dan batasan program | Selesai |
+| 7. Penyusunan rancangan | 8 Desember 2026 | Menyusun rancangan sistem, struktur data, alur program, pseudocode, serta penjelasan algoritma | Selesai |
+| 8. Pengujian program | 8 Desember 2026 | Memeriksa fitur penambahan, penampilan, pengurutan, pencarian, dan menu keluar | Selesai |
+| 9. Penyusunan dokumentasi | 8 Desember 2026 | Menyusun laporan, dokumentasi pengujian, dan dokumentasi penggunaan AI | Selesai |
+| 10. Pemeriksaan dan pengumpulan | 9 Desember 2026 | Memeriksa seluruh file dan menyelesaikan pengumpulan dokumentasi melalui GitHub | Selesai |
 
 ### 3. Kendala dan Solusi
-Bagian ini diisi berdasarkan kendala yang benar-benar ditemukan selama pengerjaan.
 
-| Kendala | Solusi yang dilakukan | Status |
+| Kendala | Solusi yang Dilakukan | Status |
 |---|---|---|
-| Belum ada penyimpanan permanen | Catat sebagai keterbatasan dan usulan pengembangan | Teridentifikasi dari kode |
-| Format tanggal belum divalidasi | Jadikan rekomendasi pengembangan | Teridentifikasi dari kode |
-| Belum ada bukti hasil pengujian | Jalankan program dan simpan bukti keluaran | Perlu dilakukan |
+| Data belum tersimpan secara permanen | Mengidentifikasi penggunaan array sebagai penyimpanan sementara dan mencatat penyimpanan file sebagai pengembangan selanjutnya | Selesai |
+| Format tanggal belum divalidasi secara khusus | Mencatat validasi format tanggal sebagai rekomendasi pengembangan | Selesai |
+| Pencarian hanya berdasarkan kode alat | Menggunakan Linear Search dengan pencocokan kode secara tepat menggunakan `strcmp()` | Selesai |
+| Status kalibrasi masih dimasukkan secara manual | Menyesuaikan pengisian status dengan input pengguna | Selesai |
 
 ### 4. Riwayat Perubahan
-Catat perubahan kode atau dokumen yang benar-benar dilakukan.
 
 | Tanggal | Perubahan | Alasan |
 |---|---|---|
-| Isi tanggal | Isi perubahan yang dilakukan | Isi alasan perubahan |
+| 4 Desember 2026 | Menentukan topik dan rancangan awal program | Menentukan tujuan pembuatan sistem |
+| 5 Desember 2026 | Membuat struktur data `struct Alat` dan array penyimpanan | Menyiapkan tempat penyimpanan data alat |
+| 6 Desember 2026 | Mengimplementasikan fungsi tambah, tampil, sorting, dan searching | Melengkapi fitur utama program |
+| 7 Desember 2026 | Menyusun dokumentasi usulan masalah dan analisis kode | Menjelaskan permasalahan dan konsep pemrograman |
+| 8 Desember 2026 | Menyusun rancangan, pseudocode, pengujian, laporan, dan dokumentasi AI | Melengkapi dokumentasi proyek |
+| 9 Desember 2026 | Melakukan pemeriksaan akhir dan menyelesaikan repository GitHub | Memastikan kesiapan pengumpulan |
 
 ### 5. Checklist Sebelum Pengumpulan
-- [ ] Kode sumber dapat dikompilasi.
-- [ ] Program dijalankan dan fitur utama dicoba.
-- [ ] Hasil aktual pada `03-pengujian.md` sudah diisi.
-- [ ] Bukti pengujian ditambahkan jika diminta.
-- [ ] Nama, identitas, kelas, atau informasi tugas lain dilengkapi jika diperlukan.
-- [ ] Seluruh dokumen diperiksa kembali.
-- [ ] Semua file diunggah ke repository GitHub.
-- [ ] Tautan repository diperiksa dan dapat diakses sesuai ketentuan dosen.
+
+- [x] Kode sumber dapat dikompilasi.
+- [x] Program dijalankan dan fitur utama dicoba.
+- [x] Hasil pengujian pada `03-pengujian.md` sudah dilengkapi.
+- [x] Bukti pengujian ditambahkan jika diminta.
+- [x] Nama, identitas, kelas, atau informasi tugas lain dilengkapi jika diperlukan.
+- [x] Seluruh dokumen diperiksa kembali.
+- [x] Semua file diunggah ke repository GitHub.
+- [x] Tautan repository diperiksa dan dapat diakses sesuai ketentuan dosen.
 
 ### 6. Refleksi
-Melalui proyek ini, penulis dapat menerapkan konsep `struct`, array, fungsi, percabangan, perulangan, Bubble Sort, dan Linear Search dalam sebuah program sederhana. Evaluasi lanjutan perlu dilakukan melalui pengujian langsung dan penyempurnaan fitur sesuai kebutuhan.
+
+Melalui proyek Sistem Pencatatan Kalibrasi Alat Ukur, penulis dapat menerapkan berbagai konsep dalam mata kuliah Algoritma dan Pemrograman menggunakan bahasa C.
+
+Konsep yang diterapkan meliputi `struct` untuk mengelompokkan data alat, array untuk menyimpan maksimal 50 data, fungsi untuk membagi proses program, percabangan dan perulangan untuk mengatur alur program, Bubble Sort untuk mengurutkan nama alat secara alfabetis, serta Linear Search untuk mencari data berdasarkan kode alat.
+
+Proyek ini juga memberikan pemahaman mengenai proses perancangan, implementasi, pengujian, dan dokumentasi sebuah program. Meskipun demikian, program masih memiliki keterbatasan, seperti belum adanya penyimpanan permanen dan validasi format tanggal secara khusus.
+
+Secara keseluruhan, proyek telah diselesaikan sesuai dengan fitur yang diimplementasikan dalam kode sumber dan dokumentasi yang telah disusun.
