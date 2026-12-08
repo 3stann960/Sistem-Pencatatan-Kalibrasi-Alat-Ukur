@@ -124,7 +124,7 @@ Tautan berikut perlu diisi dengan URL file yang benar setelah dokumen diunggah k
 
 ## 5. Video Presentasi
 
-**Link video presentasi:** [Masukkan URL video presentasi di sini]
+**Link video presentasi:** https://drive.google.com/file/d/1GngjOAftxqoUJl1RV0F2pQfR2e71UpB1/view?usp=drivesdk
 
 ## 6. Keterbatasan dan Pengembangan
 
